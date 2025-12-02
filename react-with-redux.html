@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React With Redux</title>
+  </head>
+  <body>
+    <h1>React With Redux</h1>
+    <ul>
+      <li>npm install redux</li>
+      <li>npm install react-redux</li>
+      <li>create store folder with index.js file</li>
+      <li>Creating the store using import {createStore} from 'redux'</li>
+      <li>Providing the store with react</li>
+      <ul>
+        <li>1. Provider from react-redux</li>
+        <li>2. &lt;Provider store={store}&gt;&lt;App/&gt;&lt;/Provider&gt;</li>
+      </ul>
+      <li>Using the store</li>
+      <ul>
+        <li>1. useSelector hook gets a slice of the store</li>
+        <li>Const counter = useSelector((state) => state.counter)</li>
+        <li>
+          2. Subscription is already setup and only will re-execute when only
+          your slice is changed. Subscription is automatically cleaned up
+        </li>
+      </ul>
+      <li>Dispatch Actions using useDispatch hook</li>
+    </ul>
+    <ul>
+      <li>
+        <h4>
+          Redux recommendations to used redux toolkit that is advanced version
+          of redux
+        </h4>
+      </li>
+    </ul>
+    <ul>
+      <li><h1>Why Redux Toolkit</h1></li>
+      <ul>
+        <li>Action types are difficult to maintain</li>
+        <li>Store becoming too big</li>
+        <li>Mistakenly editing store</li>
+        <li>Reducer becoming too big</li>
+      </ul>
+    </ul>
+
+    <ul>
+      <li><h1>What is Redux Toolkit?</h1></li>
+      <ul>
+        <li>
+          <pre>
+Redux Toolkit (RTK) is the official, recommended way to write Redux logic.
+
+It is a package that makes Redux:
+
+✔ Easier
+✔ Faster
+✔ Less code
+✔ Less confusing
+✔ More powerful
+
+RTK is basically:
+
+“Modern Redux — simplified and optimized.”
+
+        </pre
+          >
+        </li>
+      </ul>
+      <li><h1>Why Redux Toolkit? (Very Important)</h1></li>
+      <ul>
+        <li>
+          <pre>
+Old Redux had many problems:
+
+❌ Too much boilerplate
+❌ Too many files
+❌ Reducers were complicated
+❌ Manually writing actions
+❌ Immutable updates were hard
+❌ Async API handling was confusing (thunk setup, middleware)
+
+Redux Toolkit solves ALL of this.
+
+          </pre>
+        </li>
+      </ul>
+      <li><h1>🟢 Benefits of Redux Toolkit (RTK)</h1></li>
+      <ul>
+        <li>
+          <pre>
+| Problem in Old Redux                | Solution in RTK                       |
+| ----------------------------------- | ------------------------------------- |
+| Many files needed                   | One slice file stores everything      |
+| Write actions manually              | Actions auto-created by createSlice   |
+| Write reducers manually             | Reducers simplified                   |
+| Hard immutable logic                | Immer library gives auto-immutability |
+| Complex async handling              | createAsyncThunk                      |
+| Hard to configure store             | configureStore makes it easy          |
+| No built-in support for API caching | RTK Query solves it                   |
+
+
+          </pre>
+        </li>
+      </ul>
+      <li><h1>🔧 Core Features of Redux Toolkit</h1></li>
+      <ul>
+        <li>
+          <pre>
+✔ configureStore()
+Simplified store setup with middleware added automatically.
+
+const store = configureStore({
+  reducer: { counter: counterReducer }
+});
+
+
+✔ createSlice()
+Creates:
+
+State
+
+Reducers
+
+Actions
+
+Everything in one file.
+No more multiple files (actions.js, reducers.js, types.js)
+import { createSlice } from "@reduxjs/toolkit";
+
+const counterSlice = createSlice({
+  name: "counter",
+  initialState: { value: 0 },
+  reducers: {
+    increment: (state) => { state.value++ },
+    decrement: (state) => { state.value-- },
+  }
+});
+
+export const { increment, decrement } = counterSlice.actions;
+export default counterSlice.reducer;
+
+
+✔ createAsyncThunk()
+For handling async API requests easily.
+
+export const fetchUsers = createAsyncThunk(
+  "users/fetch",
+  async () => {
+    const res = await fetch("https://dummyjson.com/users");
+    return res.json();
+  }
+);
+
+Handles loading, success, and error automatically.
+
+
+
+
+
+        </pre
+          >
+        </li>
+      </ul>
+      <li><h1>✔ RTK Query (Built-in API Layer)</h1></li>
+      <ul>
+        <li>
+          <pre>
+The biggest advantage of RTK:
+
+Auto caching
+
+Auto refetching
+
+Auto loading/error states
+
+Auto deduping
+
+Faster API management
+
+Example:
+export const api = createApi({
+  reducerPath: "api",
+  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
+  endpoints: (builder) => ({
+    getUsers: builder.query({
+      query: () => "/users"
+    })
+  })
+});
+
+
+        </pre
+          >
+        </li>
+      </ul>
+      <li><h1>🔥 Why Redux Toolkit is Better?</h1></li>
+      <ul>
+        <li>
+          <pre>
+| Feature        | Old Redux | Redux Toolkit    |
+| -------------- | --------- | ---------------- |
+| Setup          | Hard      | Easy             |
+| Boilerplate    | Very high | Very low         |
+| Actions        | Manual    | Auto-generated   |
+| Reducers       | Complex   | Simple functions |
+| Immutability   | Manual    | Auto-immutable   |
+| Async          | Hard      | createAsyncThunk |
+| API handling   | None      | RTK Query        |
+| Dev experience | OK        | Excellent        |
+
+
+          </pre>
+        </li>
+      </ul>
+      <li><h1>🌟 When should you use Redux Toolkit?</h1></li>
+      <ul>
+        <li>
+          <pre>
+Use RTK when:
+
+✔ App is growing
+✔ Many components need shared state
+✔ API calls + caching
+✔ Complex state logic
+✔ You want maintainability
+
+
+
+🧠 Summary (easy version) :
+
+Redux Toolkit = Modern Redux
+
+Less code, more power
+
+Default recommended by Redux team
+
+Best for medium to large apps
+
+Includes RTK Query for API handling
+
+        </pre
+          >
+        </li>
+      </ul>
+    </ul>
+
+    <ul>
+      <li><h1>Working with Redux Toolkit</h1></li>
+      <ul>
+        <li>npm install @reduxjs/toolkit</li>
+        <li>remove redux from package.json</li>
+        <li>import {createSLice} from "@reduxjs/toolkit"</li>
+        <li>
+          Slices of the store can be created using the following syntax:
+          <ul>
+            <li>
+              const counterSlice = createSlice({name: "counter", initialState:
+              {value: 0}, reducers: {increment: (state) => {state.value++},
+              decrement: (state) => {state.value--}}})
+            </li>
+          </ul>
+        </li>
+        <li>
+          ConfigureStore combines multiple reducers and can be used as:
+          configureStore({reducer: {counter: counterSlice.reducer}})
+        </li>
+        <li>Export actions = slice.actions;</li>
+        <li>
+          Actions can be dispatched using store.dispatch like
+          actions.reducerMethod(payload)
+        </li>
+      </ul>
+    </ul>
+  </body>
+</html>
